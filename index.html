@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0e1830">
 <title>AkariNeko</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Outfit:wght@300;400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
 :root{--night:#0e1830;--night2:#16254a;--ink:#f6ead2;--muted:#8ea3c8;--amber:#ffb547;--amber2:#ffcf6b;--paper:#f6ead2;--pink:#22223a;--line:#2b3a5e;--btn:#1d2b48}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -84,6 +84,27 @@ html,body{overflow-x:hidden;overflow-y:auto}
 .tgl.on{background:#d9822b;border-color:#d9822b;color:#fff}
 .ver{text-align:center;font-size:12px;color:#8a7f69;margin-top:14px;letter-spacing:.04em}
 .share{font-size:12px;background:#efe3c8;border-radius:10px;padding:8px 10px;margin-top:10px;white-space:pre;font-family:ui-monospace,Menlo,monospace;text-align:center;line-height:1.25}
+/* literki Z nad kotem na ekranie startowym */
+.tiluw{position:relative;display:inline-block}
+#tZ{position:absolute;left:79.5%;top:83%;width:0;height:0;pointer-events:none}
+#tZ span{position:absolute;left:0;top:0;font:600 22px Fredoka,Outfit,Arial,sans-serif;color:#f3f6ff;-webkit-text-stroke:1.2px #1b2440;paint-order:stroke fill;opacity:0;animation:tzf 3.6s linear infinite}
+@keyframes tzf{0%{opacity:0;transform:translate(0,0) scale(.55) rotate(-12deg)}15%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translate(26px,-64px) scale(1.25) rotate(8deg)}}
+/* mapa miasteczka (layout/mapa/, układ: mapa_layout.js z asset_mapa.psd) */
+#ovMap{position:fixed;inset:0;z-index:15;display:none;overflow-y:auto;background:#0e1830 url(layout/mapa/tlo.png) center/cover no-repeat}
+#ovMap.show{display:block}
+.mapw{margin:0 auto;position:relative}
+#mapIn{position:absolute;left:0;top:0;transform-origin:0 0;background:url(layout/mapa/plansza.png) 0 0/100% 100% no-repeat}
+#mapIn button{position:absolute;padding:0;border:0;background:none;cursor:pointer;font-family:Outfit,Arial,sans-serif}
+#mapIn img{position:absolute;pointer-events:none}
+.mt{border-radius:26px;transition:transform .12s}
+.mt:active{transform:scale(.95)}
+.mt.lock{background:rgba(25,16,8,.5)!important;cursor:default}
+.mt.cur{box-shadow:0 0 0 7px #ffc24d,0 0 46px 14px rgba(255,190,70,.75);animation:mpulse 1.8s ease-in-out infinite}
+@keyframes mpulse{50%{box-shadow:0 0 0 7px #ffd77a,0 0 70px 26px rgba(255,190,70,.9)}}
+.mt .mn{position:absolute;transform:translate(-50%,-50%);font:700 104px Outfit,Arial,sans-serif;color:#3a2010;text-shadow:0 0 22px #ffe28a,0 0 8px #ffd36b;pointer-events:none}
+.mt img.off{filter:grayscale(1) brightness(.55);opacity:.6}
+.mpd{position:absolute;color:#e9d3a6;pointer-events:none;white-space:nowrap}
+#mapClose,#mapDaily{border-radius:30px}
 /* ekran startowy (grafika: layout/asset_start_ilu.png, asset_btn_01–03.png) */
 #ovTitle{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);background:radial-gradient(520px 420px at 50% 34%,#1d3260 0%,#0e1830 70%),#0e1830;transition:opacity .6s,visibility .6s;text-align:center}
 #ovTitle.hide{opacity:0;visibility:hidden;pointer-events:none}
@@ -100,7 +121,7 @@ html,body{overflow-x:hidden;overflow-y:auto}
 <body>
 <canvas id="snow"></canvas>
 <div id="ovTitle">
-  <img id="tIlu" src="layout/asset_start_ilu.png" alt="AkariNeko">
+  <div class="tiluw"><img id="tIlu" src="layout/asset_start_ilu.png" alt="AkariNeko"><div id="tZ"><span>z</span><span style="animation-delay:1.2s;font-size:17px">z</span><span style="animation-delay:2.4s;font-size:27px">z</span></div></div>
   <div class="ttag">Zapal latarnie dla przechodniów,<br>nie obudź śpiących kotów</div>
   <div class="tbtns">
     <button class="tbtn pri" id="tPlay"><img src="layout/asset_btn_01.png" alt="Graj"></button>
@@ -109,6 +130,7 @@ html,body{overflow-x:hidden;overflow-y:auto}
   </div>
   <div class="tver" id="tVer"></div>
 </div>
+<div id="ovMap"><div class="mapw" id="mapW"><div id="mapIn"></div></div></div>
 <div id="app">
   <div class="top">
     <div class="logo" role="img" aria-label="AkariNeko"></div>
@@ -168,6 +190,7 @@ html,body{overflow-x:hidden;overflow-y:auto}
   </div></div>
 </div>
 <script src="layout/assets_layout.js"></script>
+<script src="layout/mapa/mapa_layout.js"></script>
 <script>
 // ===== AkariNeko core: siatka, światło, solver, generator =====
 // Poziom: {w,h,g,k}; g = w*h znaków: '.' bruk, 'B' dom, 'P' przechodzień, 'C' kot, 'X' poza planszą (dziura w kształcie).
@@ -416,7 +439,7 @@ const ZPER=5.2;function catPhase(i){return ((Math.imul(i+1,2654435761)>>>0)%1000
 function sleepRect(i){const I=CATS[catVariant(i)].info,b=catBox(i),s=b.w/I.outW*(I.outW/I.cropW);return {x:b.x+I.sleep.x0*s,y:b.y+I.sleep.y0*s,w:(I.sleep.x1-I.sleep.x0)*s,h:(I.sleep.y1-I.sleep.y0)*s};}
 function zzz(i){if(WAKE[i])return '';const r=sleepRect(i),zf=CATS[catVariant(i)].info.zf||[.25,.05];const zx=r.x+r.w*zf[0],zy=r.y+r.h*zf[1]-2;const now=performance.now()/1000;let o='';
  for(let k=0;k<2;k++){const d=-((now+catPhase(i)+k*ZPER/2)%ZPER);
-  o+=`<text class="zz" style="animation-delay:${d.toFixed(2)}s" x="${zx.toFixed(1)}" y="${zy.toFixed(1)}" font-family="Young Serif,Georgia,serif" font-size="${9+k}" font-weight="700" fill="#e6ecff" stroke="#0d1628" stroke-width=".6" paint-order="stroke">z</text>`;}
+  o+=`<text class="zz" style="animation-delay:${d.toFixed(2)}s" x="${zx.toFixed(1)}" y="${zy.toFixed(1)}" font-family="Fredoka,Outfit,Arial,sans-serif" font-size="${10+k}" font-weight="600" fill="#e6ecff" stroke="#0d1628" stroke-width=".6" paint-order="stroke">z</text>`;}
  return o;}
 function wakeImg(i){const b=catBox(i);return `<image class="wakecat" data-cat="${i}" href="${CATS[catVariant(i)].frames[0]}" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" filter="url(#rim)" pointer-events="none"/>`;}
 function assignCats(seed){CATV={};const cats=[];for(let i=0;i<L.g.length;i++)if(L.g[i]==='C')cats.push(i);
@@ -562,7 +585,33 @@ function showWin(stars,ts,sec){
   }
   $('ovWin').classList.add('show');
 }
-function levelGrid(){
+function mapFit(){const M=window.AKARINEKO_MAPA;if(!M)return;const [W,H]=M.size;const k=Math.min(innerWidth/W,(innerHeight-4)/H);
+  const w=$('mapW');w.style.width=(W*k)+'px';w.style.height=(H*k)+'px';const m=$('mapIn');m.style.width=W+'px';m.style.height=H+'px';m.style.transform='scale('+k+')';}
+addEventListener('resize',mapFit);
+function levelMap(){const M=window.AKARINEKO_MAPA;const R=a=>`left:${a[0]}px;top:${a[1]}px;width:${a[2]}px;height:${a[3]}px`;let h='';
+  const d=todayStr(),db=SAVE.daily[d],p=M.panel;
+  h+=`<button id="mapDaily" style="${R(p)}" aria-label="Zagadka dnia"></button>`;
+  h+=`<div class="mpd" style="left:${p[0]+130}px;top:${p[1]+44}px;font:600 36px Outfit,Arial,sans-serif;letter-spacing:.04em">ZAGADKA DNIA • ${d.split('-').reverse().join('.')}</div>`;
+  h+=`<div class="mpd" style="left:${p[0]+130}px;top:${p[1]+86}px;font:700 52px Outfit,Arial,sans-serif;color:#f3e3c2">Wspólna noc</div>`;
+  h+=`<div class="mpd" style="left:${p[0]+927}px;top:${p[1]+89}px;transform:translate(-50%,-50%);font:700 44px Outfit,Arial,sans-serif;color:#f3e3c2">${db?'✓ '+Math.floor(db.t/60)+':'+String(db.t%60).padStart(2,'0'):'7×8 →'}</div>`;
+  M.tiles.forEach((t,j)=>{if(j>=LEVELS.length)return;const b=SAVE.best[j],lock=!ALL&&j>=SAVE.unlocked,cur=j===curIdx&&!isDaily;
+    let inner='';
+    if(b){const o=(r)=>`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
+      inner+=`<img src="layout/mapa/lamp.png" style="${o(M.lamp)}">`;
+      inner+=`<span class="mn" style="left:${M.num[0]}px;top:${M.num[1]}px">${j+1}</span>`;
+      inner+=`<img src="layout/mapa/star_glow.png" style="${o(M.starGlow)}">`;
+      M.stars.forEach((r,k)=>{inner+=`<img src="layout/mapa/star.png" class="${k<b.stars?'':'off'}" style="${o(r)}">`;});}
+    h+=`<button class="mt${lock?' lock':''}${cur?' cur':''}" data-l="${j}" style="${R(t)}" aria-label="Poziom ${j+1}">${inner}</button>`;});
+  h+=`<button id="mapClose" style="${R(M.close)}" aria-label="Zamknij"></button>`;
+  $('mapIn').innerHTML=h;mapFit();$('ovMap').classList.add('show');
+  const ct=M.tiles[Math.min(curIdx,M.tiles.length-1)],k=$('mapW').offsetWidth/M.size[0];$('ovMap').scrollTop=Math.max(0,ct[1]*k-innerHeight/2);
+}
+$('mapIn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='mapClose'){$('ovMap').classList.remove('show');return;}
+  if(b.id==='mapDaily'){$('ovMap').classList.remove('show');load(0,true);return;}
+  if(b.classList.contains('lock')){buzz(20);return;}
+  $('ovMap').classList.remove('show');load(+b.dataset.l,false);});
+function levelGrid(){if(window.AKARINEKO_MAPA){$('ovWin').classList.remove('show');levelMap();return;}
   let h='';for(let s=0;s<Math.ceil(LEVELS.length/10);s++){h+=`<div class="sect">${STREETS[s]}</div><div class="grid">`;
     for(let j=s*10;j<Math.min(s*10+10,LEVELS.length);j++){const b=SAVE.best[j];const lock=!ALL&&j>=SAVE.unlocked;
       h+=`<button class="lv ${j===curIdx&&!isDaily?'cur':''} ${lock?'lock':''}" data-l="${j}">${j+1}<small>${b?'★'.repeat(b.stars):''}</small></button>`;}
@@ -594,7 +643,7 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 // ---- ustawienia: dźwięk, wersja, aktualizacje ----
 /* APP_VERSION tutaj i w version.json muszą się zgadzać. W wersji z sieci (http/https) gra pyta version.json
    (bez pamięci podręcznej) przy starcie, co 15 min i po powrocie do aplikacji; nowsza wersja = czerwona kropka na ⚙. */
-const APP_VERSION='0.14.0',APP_DATE='2026-12-15';
+const APP_VERSION='0.15.0',APP_DATE='2026-12-15';
 const WEB=/^https?:$/.test(location.protocol);
 const vnum=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
@@ -622,12 +671,21 @@ load(Object.keys(SAVE.best).length?startIdx:0,false);
 // ---- ekran startowy ----
 (function(){const first=!Object.keys(SAVE.best).length;
   $('tVer').textContent='wersja '+APP_VERSION;
-  function go(fn){ac();try{SFX.place();}catch(e){}$('ovTitle').classList.add('hide');if(fn)fn();else if(!moves&&!solved)t0=Date.now();
+  let go;function go_(fn){ac();try{SFX.place();}catch(e){}$('ovTitle').classList.add('hide');if(fn)fn();else if(!moves&&!solved)t0=Date.now();
     if(first&&!fn)setTimeout(()=>$('ovRules').classList.add('show'),450);}
+  go=go_;
+  let purr=null,pg=null;
+  function purrStart(){if(purr||SAVE.sound===false||$('ovTitle').classList.contains('hide'))return;const a=ac();if(!a)return;
+    if(!BUF.purr){setTimeout(purrStart,150);return;}
+    purr=a.createBufferSource();purr.buffer=BUF.purr;purr.loop=true;pg=a.createGain();pg.gain.setValueAtTime(0.0001,a.currentTime);pg.gain.linearRampToValueAtTime(.55,a.currentTime+.8);purr.connect(pg);pg.connect(a.destination);purr.start();}
+  function purrStop(){if(!purr)return;const a=ac(),p=purr;pg.gain.cancelScheduledValues(a.currentTime);pg.gain.setValueAtTime(pg.gain.value,a.currentTime);pg.gain.linearRampToValueAtTime(0.0001,a.currentTime+.5);setTimeout(()=>{try{p.stop();}catch(e){}},600);purr=null;}
+  $('ovTitle').addEventListener('pointerdown',e=>{if(!e.target.closest('.tbtn'))purrStart();});
+  const go0=go;go=function(fn){purrStop();go0(fn);};
   $('tPlay').onclick=()=>go();
   $('tDaily').onclick=()=>go(()=>load(0,true));
   $('tLevels').onclick=()=>go(levelGrid);
   if(/[?&]notitle=1/.test(location.search))$('ovTitle').classList.add('hide');
+  try{purrStart();}catch(e){}
 })();
 window.__akarineko=window.__lampiarz={LEVELS,load,get state(){return {L,A,lamps:[...lamps],wakes,hints,solved}},tap:tapCell,catv:()=>CATV,bufs:()=>Object.keys(BUF).sort(),solve(){for(const s of L.sol)if(!lamps.includes(s))tapCell(s);},daily:()=>load(0,true)};
 
