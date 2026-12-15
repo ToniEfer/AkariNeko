@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0e1830">
 <title>AkariNeko</title>
-<link rel="icon" type="image/png" href="layout/ikony/favicon-32.png?v=0.24.0">
-<link rel="apple-touch-icon" href="layout/ikony/icon-180.png?v=0.24.0">
+<link rel="icon" type="image/png" href="layout/ikony/favicon-32.png?v=0.25.0">
+<link rel="apple-touch-icon" href="layout/ikony/icon-180.png?v=0.25.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="AkariNeko">
 <meta name="application-name" content="AkariNeko">
@@ -24,7 +24,7 @@ body{background:radial-gradient(900px 500px at 70% -10%,#1d3260 0%,var(--night) 
 #app{position:relative;min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 10px calc(env(safe-area-inset-bottom) + 14px)}
 html,body{overflow-x:hidden;overflow-y:auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.logo{width:160px;height:36px;flex:none;background:url(layout/asset_title.png?v=0.24.0) no-repeat;background-size:173.7px auto;background-position:-6.9px -41.3px} /* kadr asset_title.png: x 99–2398, y 594–1110 z 2496×1664 */
+.logo{width:160px;height:36px;flex:none;background:url(layout/asset_title.png?v=0.25.0) no-repeat;background-size:173.7px auto;background-position:-6.9px -41.3px} /* kadr asset_title.png: x 99–2398, y 594–1110 z 2496×1664 */
 .logo span{color:var(--amber)}
 .pills{display:flex;gap:6px}
 .pill{border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 12px/1 Outfit,Arial,sans-serif;cursor:pointer;letter-spacing:.02em}
@@ -130,10 +130,10 @@ html,body{overflow-x:hidden;overflow-y:auto}
 #tZ span{position:absolute;left:0;top:0;font:600 22px Fredoka,Outfit,Arial,sans-serif;color:#f3f6ff;-webkit-text-stroke:1.2px #1b2440;paint-order:stroke fill;opacity:0;animation:tzf 3.6s linear infinite}
 @keyframes tzf{0%{opacity:0;transform:translate(0,0) scale(.55) rotate(-12deg)}15%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translate(26px,-64px) scale(1.25) rotate(8deg)}}
 /* mapa miasteczka (layout/mapa/, układ: mapa_layout.js z asset_mapa.psd) */
-#ovMap{position:fixed;inset:0;z-index:15;display:none;overflow-y:auto;background:#0e1830 url(layout/mapa/tlo.png?v=0.24.0) center/cover no-repeat}
+#ovMap{position:fixed;inset:0;z-index:15;display:none;overflow-y:auto;background:#0e1830 url(layout/mapa/tlo.png?v=0.25.0) center/cover no-repeat}
 #ovMap.show{display:block}
 .mapw{margin:0 auto;position:relative}
-#mapIn{position:absolute;left:0;top:0;transform-origin:0 0;background:url(layout/mapa/plansza.png?v=0.24.0) 0 0/100% 100% no-repeat}
+#mapIn{position:absolute;left:0;top:0;transform-origin:0 0;background:url(layout/mapa/plansza.png?v=0.25.0) 0 0/100% 100% no-repeat}
 #mapIn button{position:absolute;padding:0;border:0;background:none;cursor:pointer;font-family:Outfit,Arial,sans-serif}
 #mapIn img{position:absolute;pointer-events:none}
 .mt{border-radius:26px;transition:transform .12s}
@@ -145,9 +145,9 @@ html,body{overflow-x:hidden;overflow-y:auto}
 .mt img.off{filter:grayscale(1) brightness(.55);opacity:.6}
 .mpd{position:absolute;color:#e9d3a6;pointer-events:none;white-space:nowrap}
 #mapDaily{border-radius:30px}
-#mapNew,#mapClose{background:url(layout/mapa/btn.png?v=0.24.0) 0 0/100% 100% no-repeat!important;font:600 44px Outfit,Arial,sans-serif!important;color:#f3e3c2;text-shadow:0 3px 3px rgba(0,0,0,.55);border-radius:24px}
+#mapNew,#mapClose{background:url(layout/mapa/btn.png?v=0.25.0) 0 0/100% 100% no-repeat!important;font:600 44px Outfit,Arial,sans-serif!important;color:#f3e3c2;text-shadow:0 3px 3px rgba(0,0,0,.55);border-radius:24px}
 #mapNew.ask{color:#ffcf6b}
-/* ekran startowy (grafika: layout/asset_start_ilu.png?v=0.24.0, asset_btn_01–03.png) */
+/* ekran startowy (grafika: layout/asset_start_ilu.png?v=0.25.0, asset_btn_01–03.png) */
 #ovTitle{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);background:radial-gradient(520px 420px at 50% 34%,#1d3260 0%,#0e1830 70%),#0e1830;transition:opacity .6s,visibility .6s;text-align:center}
 #ovTitle.hide{opacity:0;visibility:hidden;pointer-events:none}
 #tIlu{width:auto;height:auto;max-width:min(88vw,400px);max-height:calc(100vh - 330px);max-height:calc(100dvh - 330px);display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
@@ -169,12 +169,12 @@ html,body{overflow-x:hidden;overflow-y:auto}
 <body>
 <canvas id="snow"></canvas>
 <div id="ovTitle">
-  <div class="tiluw"><img id="tIlu" src="layout/asset_start_ilu.png?v=0.24.0" alt="AkariNeko"><div id="tZ"><span>z</span><span style="animation-delay:1.2s;font-size:17px">z</span><span style="animation-delay:2.4s;font-size:27px">z</span></div></div>
+  <div class="tiluw"><img id="tIlu" src="layout/asset_start_ilu.png?v=0.25.0" alt="AkariNeko"><div id="tZ"><span>z</span><span style="animation-delay:1.2s;font-size:17px">z</span><span style="animation-delay:2.4s;font-size:27px">z</span></div></div>
   <div class="ttag">Zapal latarnie dla przechodniów,<br>nie obudź śpiących kotów</div>
   <div class="tbtns">
-    <button class="tbtn pri" id="tPlay"><img src="layout/asset_btn_01.png?v=0.24.0" alt="Graj"></button>
-    <button class="tbtn" id="tDaily"><img src="layout/asset_btn_02.png?v=0.24.0" alt="Zagadka dnia"></button>
-    <button class="tbtn" id="tLevels"><img src="layout/asset_btn_03.png?v=0.24.0" alt="Poziomy"></button>
+    <button class="tbtn pri" id="tPlay"><img src="layout/asset_btn_01.png?v=0.25.0" alt="Graj"></button>
+    <button class="tbtn" id="tDaily"><img src="layout/asset_btn_02.png?v=0.25.0" alt="Zagadka dnia"></button>
+    <button class="tbtn" id="tLevels"><img src="layout/asset_btn_03.png?v=0.25.0" alt="Poziomy"></button>
   </div>
   <div class="tios" id="tIos" hidden>Zagraj jak w aplikację: w Safari stuknij <b>Udostępnij</b> → <b>Do ekranu początkowego</b>.<button id="tIosX" aria-label="Zamknij">✕</button></div>
   <div class="tver" id="tVer"></div>
@@ -238,9 +238,9 @@ html,body{overflow-x:hidden;overflow-y:auto}
     <div class="row"><button class="btn pri" id="rClose">Gramy</button></div>
   </div></div>
 </div>
-<script src="layout/assets_layout.js?v=0.24.0"></script>
-<script src="layout/mapa/mapa_layout.js?v=0.24.0"></script>
-<script src="layout/tab/tab_layout.js?v=0.24.0"></script>
+<script src="layout/assets_layout.js?v=0.25.0"></script>
+<script src="layout/mapa/mapa_layout.js?v=0.25.0"></script>
+<script src="layout/tab/tab_layout.js?v=0.25.0"></script>
 <script>
 // ===== AkariNeko core: siatka, światło, solver, generator =====
 // Poziom: {w,h,g,k}; g = w*h znaków: '.' bruk, 'B' dom, 'P' przechodzień, 'C' kot, 'X' poza planszą (dziura w kształcie).
@@ -447,11 +447,11 @@ function xy(i){return [PAD+(i%L.w)*CS,PAD+((i/L.w)|0)*CS];}
 function house(i,win){const [x,y]=xy(i);const w=win?'#ffcf6b':'#2a3550';return `<g><rect x="${x+2}" y="${y+2}" width="${CS-4}" height="${CS-4}" rx="5" fill="#3b2a3a"/><path d="M${x+2} ${y+20} L${x+CS/2} ${y+5} L${x+CS-2} ${y+20} Z" fill="#f3f1ea"/><rect x="${x+2}" y="${y+18}" width="${CS-4}" height="4" fill="#d9dde6"/><rect x="${x+34}" y="${y+6}" width="6" height="9" fill="#5b3b45"/><rect x="${x+33}" y="${y+4}" width="8" height="3" fill="#f3f1ea"/><rect class="win-wnd" x="${x+10}" y="${y+28}" width="10" height="12" rx="2" fill="${w}"/><rect class="win-wnd" x="${x+28}" y="${y+28}" width="10" height="12" rx="2" fill="${w}"/></g>`;}
 function person(i,lt){const [x,y]=xy(i);const cx=x+CS/2,cy=y+CS/2;const body=lt?'#c8463c':'#4a5570',skin=lt?'#f4c9a4':'#7d8aa3',hat=lt?'#2f6d5b':'#36405a',acc=lt?'#f2e6c9':'#5d6884';
  return `<g><ellipse cx="${cx}" cy="${cy+14}" rx="13" ry="4" fill="#000" opacity=".25"/><path d="M${cx-11} ${cy+14} Q${cx-11} ${cy-2} ${cx} ${cy-2} Q${cx+11} ${cy-2} ${cx+11} ${cy+14} Z" fill="${body}"/><rect x="${cx-11}" y="${cy}" width="22" height="4" fill="${acc}"/><circle cx="${cx}" cy="${cy-8}" r="8" fill="${skin}"/><path d="M${cx-9} ${cy-9} Q${cx} ${cy-22} ${cx+9} ${cy-9} Z" fill="${hat}"/><circle cx="${cx}" cy="${cy-19}" r="3" fill="${acc}"/>${lt?`<path d="M${cx-4.5} ${cy-7} q1.5 -2 3 0 M${cx+1.5} ${cy-7} q1.5 -2 3 0" stroke="#2b2b2b" stroke-width="1.2" fill="none"/><path d="M${cx-2} ${cy-3.5} q2 1.6 4 0" stroke="#8a3b2b" stroke-width="1.1" fill="none"/>`:`<circle cx="${cx-3}" cy="${cy-7}" r="1.1" fill="#2b2b2b"/><circle cx="${cx+3}" cy="${cy-7}" r="1.1" fill="#2b2b2b"/><text x="${cx+13}" y="${cy-12}" font-size="12" fill="#9fb3d9" font-family="Outfit,Arial">?</text>`}</g>`;}
-// ===== Grafika z arkusza layout/assets.png?v=0.24.0 (wczytywana przy każdym starcie gry) =====
-// Siatka arkusza opisana jest w layout/assets_layout.js?v=0.24.0 ((window.AKARINEKO_ASSETS||window.LAMPIARZ_ASSETS)). Brak pliku = ustawienia domyślne poniżej.
+// ===== Grafika z arkusza layout/assets.png?v=0.25.0 (wczytywana przy każdym starcie gry) =====
+// Siatka arkusza opisana jest w layout/assets_layout.js?v=0.25.0 ((window.AKARINEKO_ASSETS||window.LAMPIARZ_ASSETS)). Brak pliku = ustawienia domyślne poniżej.
 // Podmiana assets.png (te same pozycje w siatce) zmienia grę od razu, bez przebudowy.
-const ASSET_DEFAULT={src:'layout/assets.png?v=0.24.0',size:2048,cell:256,cols:8,whiteBackground:false,
-  sheets:{houses:'layout/assets_house.png?v=0.24.0'},
+const ASSET_DEFAULT={src:'layout/assets.png?v=0.25.0',size:2048,cell:256,cols:8,whiteBackground:false,
+  sheets:{houses:'layout/assets_house.png?v=0.25.0'},
   peopleDark:{row:0,count:8},peopleLit:{row:1,count:8},tilesDark:{row:2,count:12},tilesLit:{row:4,count:12},
   housesDark:{sheet:'houses',row:4,count:27},housesLit:{sheet:'houses',row:0,count:27},lamps:{row:6,count:15}};
 const AS=Object.assign({},ASSET_DEFAULT,(window.AKARINEKO_ASSETS||window.LAMPIARZ_ASSETS)||{});
@@ -655,10 +655,10 @@ function levelMap(){const M=window.AKARINEKO_MAPA;const R=a=>`left:${a[0]}px;top
   M.tiles.forEach((t,j)=>{if(j>=LEVELS.length)return;const b=SAVE.best[j],lock=!ALL&&j>=SAVE.unlocked,cur=j===curIdx&&!isDaily;
     let inner='';
     if(b){const o=(r)=>`left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
-      inner+=`<img src="layout/mapa/lamp.png?v=0.24.0" style="${o(M.lamp)}">`;
+      inner+=`<img src="layout/mapa/lamp.png?v=0.25.0" style="${o(M.lamp)}">`;
       inner+=`<span class="mn" style="left:${M.num[0]}px;top:${M.num[1]}px">${j+1}</span>`;
-      inner+=`<img src="layout/mapa/star_glow.png?v=0.24.0" style="${o(M.starGlow)}">`;
-      M.stars.forEach((r,k)=>{inner+=`<img src="layout/mapa/star.png?v=0.24.0" class="${k<b.stars?'':'off'}" style="${o(r)}">`;});}
+      inner+=`<img src="layout/mapa/star_glow.png?v=0.25.0" style="${o(M.starGlow)}">`;
+      M.stars.forEach((r,k)=>{inner+=`<img src="layout/mapa/star.png?v=0.25.0" class="${k<b.stars?'':'off'}" style="${o(r)}">`;});}
     h+=`<button class="mt${lock?' lock':''}${cur?' cur':''}" data-l="${j}" style="${R(t)}" aria-label="Poziom ${j+1}">${inner}</button>`;});
   if(M.btnNew){h+=`<button id="mapNew" style="${R(M.btnNew)}">Nowa gra</button><button id="mapClose" style="${R(M.btnClose)}">Zamknij</button>`;}
   else h+=`<button id="mapClose" style="${R(M.close)}" aria-label="Zamknij"></button>`;
@@ -686,7 +686,11 @@ function levelGrid(){if(window.AKARINEKO_MAPA){$('ovWin').classList.remove('show
   $('ovLevels').classList.add('show');
 }
 // ---- wejście ----
-function cellFromEvent(e){const pt=board.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(board.getScreenCTM().inverse());const c=Math.floor((p.x-PAD)/CS),r=Math.floor((p.y-PAD)/CS);if(c<0||r<0||c>=L.w||r>=L.h)return -1;const i=r*L.w+c;return L.g[i]==='X'?-1:i;}
+// pole pod palcem: z prostokąta planszy na ekranie (getBoundingClientRect uwzględnia powiększenie iPada we wszystkich przeglądarkach;
+// getScreenCTM w Safari pomija transform/zoom przodków i dawał złe pole) + viewBox z wyśrodkowaniem (meet)
+function boardPoint(e){const r=board.getBoundingClientRect(),vb=board.viewBox.baseVal;const k=Math.min(r.width/vb.width,r.height/vb.height);
+  const ox=r.left+(r.width-vb.width*k)/2,oy=r.top+(r.height-vb.height*k)/2;return {x:vb.x+(e.clientX-ox)/k,y:vb.y+(e.clientY-oy)/k};}
+function cellFromEvent(e){const p=boardPoint(e);const c=Math.floor((p.x-PAD)/CS),r=Math.floor((p.y-PAD)/CS);if(c<0||r<0||c>=L.w||r>=L.h)return -1;const i=r*L.w+c;return L.g[i]==='X'?-1:i;}
 let downCell=-1;
 board.addEventListener('pointerdown',e=>{downCell=cellFromEvent(e);});
 board.addEventListener('pointerup',e=>{const i=cellFromEvent(e);if(i>=0&&i===downCell)tapCell(i);downCell=-1;});
@@ -707,7 +711,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.st
 // ---- ustawienia: dźwięk, wersja, aktualizacje ----
 /* APP_VERSION tutaj i w version.json muszą się zgadzać. W wersji z sieci (http/https) gra pyta version.json
    (bez pamięci podręcznej) przy starcie, co 15 min i po powrocie do aplikacji; nowsza wersja = czerwona kropka na ⚙. */
-const APP_VERSION='0.24.0',APP_DATE='2026-12-15';
+const APP_VERSION='0.25.0',APP_DATE='2026-12-15';
 const WEB=/^https?:$/.test(location.protocol);
 const vnum=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
