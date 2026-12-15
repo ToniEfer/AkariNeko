@@ -96,8 +96,8 @@ html,body{overflow-x:hidden;overflow-y:auto}
 .tp button.crop::before{content:'';position:absolute;inset:3px;border-radius:38px;z-index:-1;background-image:var(--img);background-position:calc(var(--bx) - 3px) calc(var(--by) - 3px);background-size:var(--bw) var(--bh);background-repeat:no-repeat}
 .tp button.tgl:not(.on)::before{filter:saturate(.2) sepia(.45) brightness(.6)}
 .tp button.tgl{min-width:0;border-radius:40px;font-size:35px}
-#bSound{padding-right:62px;font-size:31px!important}
-#bSound:not(.on)::after{content:'';position:absolute;left:166px;top:37px;width:52px;height:7px;border-radius:4px;background:#4a2410;transform:rotate(-45deg)}
+#bSound{padding-right:56px}
+#bSound:not(.on)::after{content:'';position:absolute;left:206px;top:37px;width:52px;height:7px;border-radius:4px;background:#4a2410;transform:rotate(-45deg)}
 .tp #updState{transform:translateY(-50%);font:400 28px Outfit,Arial,sans-serif;color:#6b4a30;width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tp #verTxt{font:400 26px Outfit,Arial,sans-serif;color:#5a3c25;letter-spacing:.02em}
 .tp #wTitle{font:400 84px "Young Serif",Georgia,serif;background:linear-gradient(#fff1bf,#f0c060 55%,#c98a2c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 2px rgba(40,20,0,.6));line-height:1.1;padding:0 6px}
@@ -674,7 +674,7 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 // ---- ustawienia: dźwięk, wersja, aktualizacje ----
 /* APP_VERSION tutaj i w version.json muszą się zgadzać. W wersji z sieci (http/https) gra pyta version.json
    (bez pamięci podręcznej) przy starcie, co 15 min i po powrocie do aplikacji; nowsza wersja = czerwona kropka na ⚙. */
-const APP_VERSION='0.17.0',APP_DATE='2026-12-15';
+const APP_VERSION='0.18.0',APP_DATE='2026-12-15';
 const WEB=/^https?:$/.test(location.protocol);
 const vnum=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
