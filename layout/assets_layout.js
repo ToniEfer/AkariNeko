@@ -7,9 +7,9 @@
    Wersja ciemna i jasna muszą mieć ten sam porządek: element nr k w cieniu = element nr k w świetle.
    "sheet" wskazuje arkusz z listy "sheets"; bez "sheet" = arkusz główny (src). */
 window.AKARINEKO_ASSETS = window.LAMPIARZ_ASSETS = {   // druga nazwa: dla wersji gry sprzed zmiany nazwy (v6–v9)
-  src: 'layout/assets.png',   // arkusz główny; ścieżka względem pliku gry (prototyp/)
+  src: 'layout/assets.png?v=0.23.0',   // arkusz główny; ścieżka względem pliku gry (prototyp/)
   sheets: {
-    houses: 'layout/assets_house.png'   // arkusz domów
+    houses: 'layout/assets_house.png?v=0.23.0'   // arkusz domów
   },
   size: 2048,                    // szerokość = wysokość arkusza w px (wszystkie arkusze)
   cell: 256,                     // rozmiar pola siatki
