@@ -174,6 +174,7 @@ html,body{overflow-x:hidden;overflow-y:auto}
     <h2>Ustawienia</h2>
     <div class="srow"><div><b>Dźwięk</b><div class="small">latarnie, koty, ludziki</div></div><button class="tgl on" id="bSound">Włączony</button></div>
     <div class="srow"><div><b>Aktualizacje</b><div class="small" id="updState">—</div></div><button class="tgl" id="bCheck">Sprawdź</button></div>
+    <div class="srow"><div><b>TEST</b><div class="small">odblokuj wszystkie poziomy</div></div><button class="tgl" id="bTest">Wyłączony</button></div>
     <button class="btn pri" id="bUpdate" hidden style="width:100%;margin-top:4px">Zaktualizuj teraz</button>
     <div class="ver" id="verTxt"></div>
     <div class="row"><button class="btn pri" id="sClose">Zamknij</button></div>
@@ -324,10 +325,11 @@ const CS=52,PAD=10;
 const STREETS=['Ulica Mroźna','Plac Szronu','Zaułek Gwiazdkowy','Wzgórze Świątyni'];
 const $=id=>document.getElementById(id);
 const board=$('board');
-const ALL=/[?&]all=1/.test(location.search);
+const ALL_URL=/[?&]all=1/.test(location.search);let ALL=ALL_URL;
 // ---- zapis ----
 let SAVE={unlocked:1,best:{},moons:null,daily:{},sound:true};
 try{const s=JSON.parse(localStorage.getItem('akarineko_v1')||localStorage.getItem('lampiarz_v1')||'null');if(s)SAVE=Object.assign(SAVE,s);}catch(e){} // lampiarz_v1 = zapis sprzed zmiany nazwy
+ALL=ALL_URL||!!SAVE.testAll; // TEST w ustawieniach: wszystkie poziomy odblokowane
 function persist(){try{localStorage.setItem('akarineko_v1',JSON.stringify(SAVE));}catch(e){}}
 // ---- dźwięk ----
 let AC=null;
@@ -643,7 +645,7 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 // ---- ustawienia: dźwięk, wersja, aktualizacje ----
 /* APP_VERSION tutaj i w version.json muszą się zgadzać. W wersji z sieci (http/https) gra pyta version.json
    (bez pamięci podręcznej) przy starcie, co 15 min i po powrocie do aplikacji; nowsza wersja = czerwona kropka na ⚙. */
-const APP_VERSION='0.15.0',APP_DATE='2026-12-15';
+const APP_VERSION='0.16.0',APP_DATE='2026-12-15';
 const WEB=/^https?:$/.test(location.protocol);
 const vnum=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
@@ -657,11 +659,13 @@ async function checkUpdate(manual){
   }catch(e){setUpd(navigator.onLine===false?'Brak połączenia z internetem.':'Nie udało się sprawdzić aktualizacji.');}
 }
 function soundUI(){const on=SAVE.sound!==false;$('bSound').textContent=on?'Włączony':'Wyłączony';$('bSound').classList.toggle('on',on);}
-$('bSettings').onclick=()=>{soundUI();$('verTxt').textContent='AkariNeko · wersja '+APP_VERSION+' ('+APP_DATE.split('-').reverse().join('.')+')';$('ovSettings').classList.add('show');};
+$('bSettings').onclick=()=>{soundUI();testUI();$('verTxt').textContent='AkariNeko · wersja '+APP_VERSION+' ('+APP_DATE.split('-').reverse().join('.')+')';$('ovSettings').classList.add('show');};
 $('sClose').onclick=()=>$('ovSettings').classList.remove('show');
 $('bSound').onclick=()=>{SAVE.sound=SAVE.sound===false;persist();soundUI();
   if(AC){try{SAVE.sound===false?AC.suspend():AC.resume();}catch(e){}}if(SAVE.sound!==false)SFX.place();};
 $('bCheck').onclick=()=>checkUpdate(true);
+function testUI(){$('bTest').textContent=ALL?'Włączony':'Wyłączony';$('bTest').classList.toggle('on',ALL);}
+$('bTest').onclick=()=>{SAVE.testAll=!SAVE.testAll;persist();ALL=ALL_URL||SAVE.testAll;testUI();};
 $('bUpdate').onclick=()=>{location.replace(location.pathname+'?v='+Date.now()+(ALL?'&all=1':''));};
 if(WEB){setTimeout(()=>checkUpdate(false),1500);setInterval(()=>{if(!document.hidden)checkUpdate(false);},15*60*1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false);});}
