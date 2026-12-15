@@ -16,7 +16,7 @@ body{background:radial-gradient(900px 500px at 70% -10%,#1d3260 0%,var(--night) 
 #app{position:relative;min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 10px calc(env(safe-area-inset-bottom) + 14px)}
 html,body{overflow-x:hidden;overflow-y:auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.logo{font-family:"Young Serif",Georgia,serif;font-size:26px;line-height:1}
+.logo{width:160px;height:36px;flex:none;background:url(layout/asset_title.png) no-repeat;background-size:173.7px auto;background-position:-6.9px -41.3px} /* kadr asset_title.png: x 99–2398, y 594–1110 z 2496×1664 */
 .logo span{color:var(--amber)}
 .pills{display:flex;gap:6px}
 .pill{border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 12px/1 Outfit,Arial,sans-serif;cursor:pointer;letter-spacing:.02em}
@@ -111,9 +111,8 @@ html,body{overflow-x:hidden;overflow-y:auto}
 </div>
 <div id="app">
   <div class="top">
-    <div class="logo">Akari<span>Neko</span></div>
+    <div class="logo" role="img" aria-label="AkariNeko"></div>
     <div class="pills">
-      <button class="pill" id="bMoons" title="Automatycznie oznaczaj pola, z których latarnia obudziłaby kota">☾ auto</button>
       <button class="pill" id="bRules">?</button>
       <button class="pill gear" id="bSettings" title="Ustawienia" aria-label="Ustawienia">⚙</button>
       <button class="pill" id="bLevels">Poziomy</button>
@@ -165,7 +164,6 @@ html,body{overflow-x:hidden;overflow-y:auto}
     <p>🧑 Każdy <b>przechodzień</b> musi stać w świetle.</p>
     <p>🐈 Żaden <b>śpiący kot</b> nie może zostać oświetlony. Jeśli spróbujesz, kot się budzi (to pobudka, kosztuje gwiazdkę).</p>
     <p>🔢 Masz dokładnie tyle latarni, ile pokazuje licznik. Każda plansza ma <b>jedno rozwiązanie</b>.</p>
-    <p class="small">☾ auto: gra sama oznacza pola, z których latarnia obudziłaby kota (domyślnie tylko na początku).</p>
     <div class="row"><button class="btn pri" id="rClose">Gramy</button></div>
   </div></div>
 </div>
@@ -345,7 +343,7 @@ function dailyLevel(){
   while(!L2){L2=generate(7,8,{b:8,p:8,c:4,k:5,shape:sh},mulberry32(s++),1500);}
   L2.name='Wspólna noc';L2.date=ds;DAILY=L2;return L2;
 }
-function moonsOn(){if(SAVE.moons!==null)return SAVE.moons;return !isDaily&&curIdx<6;}
+function moonsOn(){return false;} // funkcja ☾ auto usunięta w v14
 function load(idx,daily){
   isDaily=!!daily;curIdx=daily?curIdx:idx;
   const src=daily?dailyLevel():LEVELS[idx];
@@ -361,7 +359,6 @@ function load(idx,daily){
   if(!daily&&idx===0)say('Stuknij w kocie łby, żeby postawić <b>latarnię</b>. Oświetl obu przechodniów.');
   else if(!daily&&idx===1)say('Ciii… <b>kot śpi</b>. Żadna latarnia nie może go oświetlić.');
   else if(!daily&&idx===2)say('Dwie latarnie, trzech przechodniów. Pomyśl, zanim postawisz.');
-  else if(!daily&&idx===6&&SAVE.moons===null)say('Od teraz ☾ auto jest wyłączone. Włączysz je przyciskiem u góry.');
   else statusHint();
   clearInterval(timerH);timerH=setInterval(tick,250);tick();
 }
@@ -471,7 +468,6 @@ function updateUI(){
   h+=`<div class="txt">${L.k-lamps.length} z ${L.k} latarni${wakes?` · pobudki: ${wakes}`:''}</div>`;
   $('budget').innerHTML=h;
   $('tUndo').disabled=!undo.length||solved;
-  $('bMoons').classList.toggle('on',moonsOn());
 }
 function say(t){$('hint').innerHTML=t;}
 function statusHint(){
@@ -584,7 +580,6 @@ board.addEventListener('pointerup',e=>{const i=cellFromEvent(e);if(i>=0&&i===dow
 board.addEventListener('pointerleave',()=>{downCell=-1;});
 board.addEventListener('contextmenu',e=>e.preventDefault());
 $('tUndo').onclick=doUndo;$('tHint').onclick=doHint;$('tReset').onclick=reset;
-$('bMoons').onclick=()=>{SAVE.moons=!moonsOn();persist();render();updateUI();};
 $('bLevels').onclick=levelGrid;$('lClose').onclick=()=>$('ovLevels').classList.remove('show');
 $('lDaily').onclick=()=>{$('ovLevels').classList.remove('show');load(0,true);};
 $('lGrid').onclick=e=>{const b=e.target.closest('.lv');if(!b||b.classList.contains('lock'))return;$('ovLevels').classList.remove('show');load(+b.dataset.l,false);};
@@ -599,7 +594,7 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 // ---- ustawienia: dźwięk, wersja, aktualizacje ----
 /* APP_VERSION tutaj i w version.json muszą się zgadzać. W wersji z sieci (http/https) gra pyta version.json
    (bez pamięci podręcznej) przy starcie, co 15 min i po powrocie do aplikacji; nowsza wersja = czerwona kropka na ⚙. */
-const APP_VERSION='0.13.0',APP_DATE='2026-12-15';
+const APP_VERSION='0.14.0',APP_DATE='2026-12-15';
 const WEB=/^https?:$/.test(location.protocol);
 const vnum=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
