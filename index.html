@@ -84,6 +84,34 @@ html,body{overflow-x:hidden;overflow-y:auto}
 .tgl.on{background:#d9822b;border-color:#d9822b;color:#fff}
 .ver{text-align:center;font-size:12px;color:#8a7f69;margin-top:14px;letter-spacing:.04em}
 .share{font-size:12px;background:#efe3c8;border-radius:10px;padding:8px 10px;margin-top:10px;white-space:pre;font-family:ui-monospace,Menlo,monospace;text-align:center;line-height:1.25}
+/* tablice z grafiki (layout/tab/, układ: tab_layout.js z asset_tab.png) – jednostki = piksele tablicy */
+.ov.ovp{align-items:center;background:rgba(7,12,24,.6);padding:10px}
+.tpw{position:relative;flex:none}
+.tp{position:absolute;left:0;top:0;transform-origin:0 0;background-size:100% 100%;background-repeat:no-repeat;color:#3b2516}
+.tp>*{position:absolute;margin:0}
+.tp .pc{transform:translate(-50%,-50%);white-space:nowrap;text-align:center}
+.tp button{border:0;background:none;padding:0;cursor:pointer;z-index:0;font:600 40px Outfit,Arial,sans-serif;color:#fff3dc;text-shadow:0 2px 2px rgba(60,20,0,.45);transition:transform .12s}
+.tp button:active{transform:scale(.95)}
+.tp button.hid{color:transparent;text-shadow:none}
+.tp button.crop::before{content:'';position:absolute;inset:3px;border-radius:38px;z-index:-1;background-image:var(--img);background-position:calc(var(--bx) - 3px) calc(var(--by) - 3px);background-size:var(--bw) var(--bh);background-repeat:no-repeat}
+.tp button.tgl:not(.on)::before{filter:saturate(.2) sepia(.45) brightness(.6)}
+.tp button.tgl{min-width:0;border-radius:40px;font-size:35px}
+#bSound{padding-right:62px;font-size:31px!important}
+#bSound:not(.on)::after{content:'';position:absolute;left:166px;top:37px;width:52px;height:7px;border-radius:4px;background:#4a2410;transform:rotate(-45deg)}
+.tp #updState{transform:translateY(-50%);font:400 28px Outfit,Arial,sans-serif;color:#6b4a30;width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp #verTxt{font:400 26px Outfit,Arial,sans-serif;color:#5a3c25;letter-spacing:.02em}
+.tp #wTitle{font:400 84px "Young Serif",Georgia,serif;background:linear-gradient(#fff1bf,#f0c060 55%,#c98a2c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 2px rgba(40,20,0,.6));line-height:1.1;padding:0 6px}
+.tp #wStars{left:0;top:0;width:0;height:0;font-size:0}
+.tp #wStars span{position:absolute;background-size:100% 100%;background-repeat:no-repeat;opacity:0;transition:opacity .4s}
+.tp #wStars span.off{opacity:1}
+.tp #wSub{width:530px;white-space:normal;font:400 32px Outfit,Arial,sans-serif;line-height:1.28;color:#3b2516}
+.tp #wStreet{font:400 30px Outfit,Arial,sans-serif;color:#4a2f1c}
+.tp .prog{margin:0;background:none;border-radius:11px;overflow:hidden}
+.tp #wProg{height:100%;background:linear-gradient(#ffe7a0,#f2b545 60%,#d98a22);box-shadow:0 0 14px 4px rgba(255,200,90,.7)}
+.tp #wDaily{color:#3b2516;text-shadow:none;white-space:nowrap;font-size:36px}
+.tp #wNext{white-space:nowrap}
+.tp #wNext{color:#f6e7c8}
+.tp #wShare{display:none!important}
 /* literki Z nad kotem na ekranie startowym */
 .tiluw{position:relative;display:inline-block}
 #tZ{position:absolute;left:79.5%;top:83%;width:0;height:0;pointer-events:none}
@@ -192,6 +220,7 @@ html,body{overflow-x:hidden;overflow-y:auto}
 </div>
 <script src="layout/assets_layout.js"></script>
 <script src="layout/mapa/mapa_layout.js"></script>
+<script src="layout/tab/tab_layout.js"></script>
 <script>
 // ===== AkariNeko core: siatka, światło, solver, generator =====
 // Poziom: {w,h,g,k}; g = w*h znaków: '.' bruk, 'B' dom, 'P' przechodzień, 'C' kot, 'X' poza planszą (dziura w kształcie).
@@ -570,7 +599,7 @@ function checkWin(){
   setTimeout(()=>showWin(stars,ts,sec),1100);
 }
 function showWin(stars,ts,sec){
-  $('wTitle').textContent=wakes?'Udało się ✦':'Cicha noc ✦';
+  $('wTitle').textContent=window.AKARINEKO_TAB?(L.name||'Cicha noc'):(wakes?'Udało się ✦':'Cicha noc ✦');
   $('wStars').innerHTML=[0,1,2].map(i=>`<span class="${i<stars?'':'off'}">★</span>`).join('');
   $('wSub').textContent=`${A.persons.length}/${A.persons.length} przechodniów w świetle · pobudki: ${wakes} · podpowiedzi: ${hints} · ${ts}`;
   const share=$('wShare');
@@ -585,7 +614,7 @@ function showWin(stars,ts,sec){
     $('wProg').style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>$('wProg').style.width=(done*10)+'%'));
     $('wDaily').textContent='Zagadka dnia ☾';$('wNext').textContent=curIdx<LEVELS.length-1?'Dalej →':'Mapa →';
   }
-  $('ovWin').classList.add('show');
+  $('ovWin').classList.add('show');if(window.AKARINEKO_TAB)tabFit();
 }
 function mapFit(){const M=window.AKARINEKO_MAPA;if(!M)return;const [W,H]=M.size;const k=Math.min(innerWidth/W,(innerHeight-4)/H);
   const w=$('mapW');w.style.width=(W*k)+'px';w.style.height=(H*k)+'px';const m=$('mapIn');m.style.width=W+'px';m.style.height=H+'px';m.style.transform='scale('+k+')';}
@@ -645,11 +674,11 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 // ---- ustawienia: dźwięk, wersja, aktualizacje ----
 /* APP_VERSION tutaj i w version.json muszą się zgadzać. W wersji z sieci (http/https) gra pyta version.json
    (bez pamięci podręcznej) przy starcie, co 15 min i po powrocie do aplikacji; nowsza wersja = czerwona kropka na ⚙. */
-const APP_VERSION='0.16.0',APP_DATE='2026-12-15';
+const APP_VERSION='0.17.0',APP_DATE='2026-12-15';
 const WEB=/^https?:$/.test(location.protocol);
 const vnum=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
-function setUpd(t){$('updState').textContent=t;}
+function setUpd(t){$('updState').textContent=t||(window.AKARINEKO_TAB?'Sprawdź najnowszą wersję':'');}
 async function checkUpdate(manual){
   if(!WEB){setUpd('Aktualizacje działają w wersji gry otwartej z sieci (np. GitHub Pages). Ten plik jest otwarty lokalnie.');return;}
   setUpd('Sprawdzam…');
@@ -659,7 +688,7 @@ async function checkUpdate(manual){
   }catch(e){setUpd(navigator.onLine===false?'Brak połączenia z internetem.':'Nie udało się sprawdzić aktualizacji.');}
 }
 function soundUI(){const on=SAVE.sound!==false;$('bSound').textContent=on?'Włączony':'Wyłączony';$('bSound').classList.toggle('on',on);}
-$('bSettings').onclick=()=>{soundUI();testUI();$('verTxt').textContent='AkariNeko · wersja '+APP_VERSION+' ('+APP_DATE.split('-').reverse().join('.')+')';$('ovSettings').classList.add('show');};
+$('bSettings').onclick=()=>{soundUI();testUI();if(window.AKARINEKO_TAB&&!$('updState').textContent.trim().replace('—',''))setUpd('');$('verTxt').textContent='AkariNeko · wersja '+APP_VERSION+' ('+APP_DATE.split('-').reverse().join('.')+')';$('ovSettings').classList.add('show');};
 $('sClose').onclick=()=>$('ovSettings').classList.remove('show');
 $('bSound').onclick=()=>{SAVE.sound=SAVE.sound===false;persist();soundUI();
   if(AC){try{SAVE.sound===false?AC.suspend():AC.resume();}catch(e){}}if(SAVE.sound!==false)SFX.place();};
@@ -672,6 +701,41 @@ if(WEB){setTimeout(()=>checkUpdate(false),1500);setInterval(()=>{if(!document.hi
 // ---- start ----
 const startIdx=Math.min(LEVELS.length-1,Math.max(0,(SAVE.unlocked||1)-1));
 load(Object.keys(SAVE.best).length?startIdx:0,false);
+// ---- tablice z grafiki (layout/tab) ----
+function tabInit(){const T=window.AKARINEKO_TAB;if(!T)return;const IMG=k=>`url(layout/tab/${k}.png)`;
+  const place=(el,b,cls)=>{if(!el)return;el.style.left=b[0]+'px';el.style.top=b[1]+'px';if(b.length>2){el.style.width=b[2]+'px';el.style.height=b[3]+'px';}if(cls)el.classList.add(...cls.split(' '));};
+  const crop=(el,k,b)=>{const [W,H]=T[k].size;el.classList.add('crop');el.style.setProperty('--img',IMG(k));el.style.setProperty('--bx',-b[0]+'px');el.style.setProperty('--by',-b[1]+'px');el.style.setProperty('--bw',W+'px');el.style.setProperty('--bh',H+'px');};
+  function panel(ovId,k){const ov=$(ovId),card=ov.querySelector('.card');const [W,H]=T[k].size;
+    const w=document.createElement('div');w.className='tpw';const p=document.createElement('div');p.className='tp';p.style.width=W+'px';p.style.height=H+'px';p.style.backgroundImage=IMG(k);
+    w.appendChild(p);ov.appendChild(w);ov.classList.add('ovp');card.style.display='none';w.dataset.w=W;w.dataset.h=H;return p;}
+  // zasady
+  let p=panel('ovRules','rules');p.appendChild($('rClose'));place($('rClose'),T.rules.ok);$('rClose').className='hid';
+  // ustawienia
+  const S=T.settings;p=panel('ovSettings','settings');
+  for(const [id,b,t] of [['bSound',S.sound],['bCheck',S.check],['bTest',S.test]]){const e=$(id);p.appendChild(e);place(e,b);crop(e,'settings',b);}
+  $('bCheck').classList.remove('tgl');
+  const u=$('bUpdate');p.appendChild(u);place(u,S.check);crop(u,'settings',S.test);u.textContent='Aktualizuj';u.className='';u.classList.add('crop');u.style.marginTop='0';
+  p.appendChild($('updState'));place($('updState'),S.updTxt);
+  p.appendChild($('verTxt'));place($('verTxt'),S.ver,'pc');
+  p.appendChild($('sClose'));place($('sClose'),S.close);$('sClose').className='hid';
+  // wygrana
+  const V=T.win;p=panel('ovWin','win');
+  p.appendChild($('wTitle'));place($('wTitle'),V.title,'pc');
+  const st=$('wStars');p.appendChild(st);
+  const ss=document.createElement('style');ss.textContent=V.stars.map((b,i)=>`.tp #wStars span:nth-child(${i+1}){left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px;background-image:url(layout/tab/star_off_${i}.png)}`).join('');document.head.appendChild(ss);
+  p.appendChild($('wSub'));place($('wSub'),V.stats,'pc');
+  p.appendChild($('wStreet'));place($('wStreet'),V.prog,'pc');
+  const pr=$('wProg').parentNode;p.appendChild(pr);place(pr,V.bar);
+  p.appendChild($('wShare'));
+  for(const [id,b] of [['wDaily',V.daily],['wNext',V.next]]){const e=$(id);p.appendChild(e);place(e,b);e.className='';}
+  $('wDaily').style.paddingRight='0';
+  setUpd($('updState').textContent.replace('—',''));
+  tabFit();addEventListener('resize',tabFit);
+}
+function tabFit(){document.querySelectorAll('.tpw').forEach(w=>{const W=+w.dataset.w,H=+w.dataset.h,k=Math.min((innerWidth-20)/W,(innerHeight-30)/H,470/W);
+  w.style.width=W*k+'px';w.style.height=H*k+'px';w.firstChild.style.transform='scale('+k+')';});
+  const t=$('wTitle');if(t&&t.closest('.tp')){t.style.fontSize='84px';const mw=540;if(t.offsetWidth>mw)t.style.fontSize=Math.floor(84*mw/t.offsetWidth)+'px';}}
+try{tabInit();}catch(e){console.error(e);}
 // ---- ekran startowy ----
 (function(){const first=!Object.keys(SAVE.best).length;
   $('tVer').textContent='wersja '+APP_VERSION;
